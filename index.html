@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<!-- CO1: HTML document structure (DOCTYPE + html/head/body). -->
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <!-- CO1: Internet concepts / responsive basics (viewport meta for mobile). -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OMSR — Offline Music Search and Retrieval Studio</title>
+  
+  <!-- CO5: Project quality (separation of concerns: external stylesheet). -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- CO1/CO2/CO3/CO4/CO5 annotations added below for coursework mapping. -->
+
+  
+
+  
+  <!-- CO2: Semantic HTML (<nav>) for navigation/header. -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="nav-icon">◈</span>
+      <div class="nav-title-group">
+        <span class="nav-title">OMSR</span>
+        <span class="nav-subtitle">Offline Music Search and Retrieval Studio</span>
+      </div>
+    </div>
+    <div class="nav-right">
+      
+      <button id="themeToggle" class="theme-btn" title="Toggle light/dark mode">
+        <span id="themeIcon">☀</span>
+        <span id="themeLabel">Light Mode</span>
+      </button>
+      
+      <button id="logoutBtn" class="theme-btn logout-btn" title="Sign out">
+        ⏏ Sign Out
+      </button>
+    </div>
+  </nav>
+
+  
+  <div id="loginPage">
+    <!-- CO2: Semantic HTML (<main>) to group primary content. -->
+    <main class="login-main">
+
+      
+      <div class="login-brand">
+        <div class="brand-inner">
+          <div class="brand-music-icon">♫</div>
+          <h1 class="brand-name">OMSR</h1>
+          <p class="brand-tagline">Your music. Your device.</p>
+          <p class="brand-tagline">No internet required.</p>
+        </div>
+      </div>
+
+      
+      <div class="login-form-panel">
+        <div class="login-form-inner">
+          <p class="login-welcome">WELCOME BACK</p>
+          <h2 class="login-heading">Sign in to continue</h2>
+
+          
+          <div class="error-msg" id="errorMsg"></div>
+
+          
+          <!-- CO2: Forms (labels + input controls: text/password/checkbox). -->
+          <div class="field-group">
+            <label class="field-label" for="usernameInput">USERNAME</label>
+            <div class="field-input-wrapper">
+              <span class="field-icon">◎</span>
+              <input type="text" id="usernameInput" class="field-input"
+                placeholder="Enter your username" autocomplete="username" />
+            </div>
+          </div>
+
+          
+          <div class="field-group">
+            <div class="field-label-row">
+              <label class="field-label" for="passwordInput">PASSWORD</label>
+              <a href="#" class="forgot-link" onclick="return false;">Forgot password?</a>
+            </div>
+            <div class="field-input-wrapper">
+              <span class="field-icon field-icon-sm">○</span>
+              <input type="password" id="passwordInput" class="field-input"
+                placeholder="Enter your password" autocomplete="current-password" />
+              
+              <button class="toggle-pw" id="togglePw" tabindex="-1" title="Show/hide password">👁</button>
+            </div>
+          </div>
+
+          
+          <div class="remember-row">
+            <label class="remember-label">
+              
+              <input type="checkbox" id="rememberMe" class="remember-check" />
+              Remember me
+            </label>
+          </div>
+
+          
+          <button class="sign-in-btn" id="signInBtn">Sign In</button>
+
+          <div class="demo-credentials">
+            <p class="demo-title">DEMO CREDENTIALS</p>
+            <p class="demo-info">
+              Username: <strong>admin</strong> &nbsp;·&nbsp; Password: <strong>hpomrs2024</strong>
+            </p>
+          </div>
+
+          <p class="login-note">
+            Academic project — no real authentication is performed. All data stays on your device.
+          </p>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- CO2: Semantic HTML (<footer>) for page footer. -->
+    <!-- CO2: Semantic footer (reused). -->
+    <footer class="footer">
+      <p>OMSR · Academic Project · Software Engineering · All audio is processed locally — no data is sent to any server.</p>
+    </footer>
+  </div>
+
+  
+  <div id="playerPage">
+    <!-- CO2: Semantic HTML (<main>, <section>) used for layout and accessibility. -->
+    <main class="main-content">
+
+      
+      <section class="card playlist-panel" aria-label="Playlist Panel">
+        <div class="card-header">
+          <h2 class="card-title">Playlist</h2>
+          <span class="song-count" id="songCount">0 tracks</span>
+        </div>
+
+        
+        <label class="add-btn" for="fileInput" title="Add local audio files">
+          <span class="add-icon">+</span>
+          Add Songs
+        </label>
+        <input type="file" id="fileInput" accept="audio/*" multiple hidden />
+
+        <div class="song-list-wrapper">
+          <ul class="song-list" id="songList">
+            <li class="empty-state" id="emptyState">
+              <span class="empty-icon">♪</span>
+              <p>No songs added yet.</p>
+              <p>Click "Add Songs" to get started.</p>
+            </li>
+          </ul>
+        </div>
+
+        
+        <div class="save-playlist-section">
+          <p class="section-label">SAVE PLAYLIST</p>
+          <div class="save-playlist-row">
+            <input type="text" id="playlistNameInput" class="playlist-name-input" placeholder="Enter playlist name" />
+            <button id="savePlaylistBtn" class="save-pl-btn">Save</button>
+          </div>
+        </div>
+
+        
+        <div class="saved-playlists-section">
+          <p class="section-label">SAVED PLAYLISTS</p>
+          <div id="savedPlaylistsList"></div>
+        </div>
+
+      </section>
+
+      
+      <section class="card player-panel" aria-label="Music Player">
+        <div class="card-header">
+          <h2 class="card-title">Now Playing</h2>
+        </div>
+
+        <div class="cover-art" id="coverArt">
+          <div class="cover-icon">♫</div>
+        </div>
+
+        <div class="song-info">
+          <p class="song-name" id="songName">No track selected</p>
+          <p class="song-artist" id="songArtist">—</p>
+        </div>
+
+        
+        <!-- CO4: DOM/media control target (<audio>) manipulated by JavaScript. -->
+        <audio id="audioPlayer"></audio>
+
+        <div class="slider-group">
+          <span class="time-label" id="currentTime">0:00</span>
+          <input type="range" id="seekSlider" class="slider seek-slider"
+            min="0" max="100" value="0" aria-label="Seek" />
+          <span class="time-label" id="duration">0:00</span>
+        </div>
+
+        <div class="controls">
+          <button class="ctrl-btn" id="prevBtn" title="Previous" aria-label="Previous">⏮</button>
+          <button class="ctrl-btn play-btn" id="playPauseBtn" title="Play / Pause" aria-label="Play">▶</button>
+          <button class="ctrl-btn" id="nextBtn" title="Next" aria-label="Next">⏭</button>
+        </div>
+
+        <div class="volume-group">
+          <span class="volume-icon" id="volumeIcon">🔊</span>
+          <input type="range" id="volumeSlider" class="slider volume-slider"
+            min="0" max="1" step="0.01" value="0.8" aria-label="Volume" />
+          <span class="volume-label" id="volumeLabel">80%</span>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <p>OMSR · Academic Project · Software Engineering · All audio is processed locally — no data is sent to any server.</p>
+    </footer>
+  </div>
+
+  
+  <!-- CO5: Project quality (separate JS file); CO3/CO4 behavior lives in app.js. -->
+  <script src="app.js"></script>
+</body>
+</html>
